@@ -25,7 +25,7 @@ export default function Dashboard() {
   const [classes, setClasses] = useState([]);
   const [assignments, setAssignments] = useState([]);
   const [loaded, setLoaded] = useState(false);
-  const [now, setNow] = useState(0);
+  const [now, setNow] = useState(null);
   const [classForm, setClassForm] = useState(emptyClassForm);
   const [classError, setClassError] = useState("");
   const [form, setForm] = useState({
@@ -38,7 +38,8 @@ export default function Dashboard() {
   const [formError, setFormError] = useState("");
 
   useEffect(() => {
-    const session = getSession();
+  setNow(Date.now());
+  const session = getSession();
     if (!session) {
       router.replace("/login");
       return;
